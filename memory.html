@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        img {
+            width: 100px;
+            float: left;
+        }
+
+        img:nth-child(4n+1) {
+            clear: both;
+        }
+
+        #main {
+            width: 800px;
+            margin: 0 auto;
+        }
+
+        #imgs {
+            width: 420px;
+            margin: 0 auto;
+        }
+    </style>
+    <title>Memory</title>
+</head>
+
+<body>
+    <div id="main">
+
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li class="active"><a href="memory.html">Memory</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div id="content">
+
+            <div id="imgs">
+                <img src="img/1.jpg" alt="0" />
+                <img src="img/1.jpg" alt="0" />
+                <img src="img/2.jpg" alt="0" />
+                <img src="img/2.jpg" alt="0" />
+                <img src="img/3.jpg" alt="0" />
+                <img src="img/3.jpg" alt="0" />
+                <img src="img/4.jpg" alt="0" />
+                <img src="img/4.jpg" alt="0" />
+                <img src="img/5.jpg" alt="0" />
+                <img src="img/5.jpg" alt="0" />
+                <img src="img/6.jpg" alt="0" />
+                <img src="img/6.jpg" alt="0" />
+                <img src="img/7.jpg" alt="0" />
+                <img src="img/7.jpg" alt="0" />
+                <img src="img/8.jpg" alt="0" />
+                <img src="img/8.jpg" alt="0" />
+            </div>
+
+        </div>
+
+        <footer>
+            <p>Marcin Wojnar</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function restart() {
+            tab = []
+            el = document.getElementsByTagName("img")
+            for (i = 0; i < el.length; i++) {
+                tab.push(el[i].src.split("/").slice(-1))
+                //            console.log(tab)
+            }
+
+            //_______________________________________________________________________________
+
+
+            tab2 = []
+            y = 15
+            for (i = 0; i < el.length; i++) {
+
+                x = Math.round(Math.random() * y)
+                tab2.push(tab.splice(x, 1).toString())
+                y--
+            }
+
+            //_____________________________________________________________________________________
+
+            var licznik = []
+            var podlicz = []
+            var clicks_limit = 0
+            var last_clicked
+            end = 0;
+
+            var f = function (iii) {
+                return function () {
+                    if (clicks_limit < 2 && last_clicked != iii) {
+                        console.log(tab2[iii])
+                        console.log(tab2);
+                        console.log(last_clicked)
+                        el[iii].src = 'img/' + tab2[iii]
+                        licznik.push(el[iii])
+                        podlicz.push(iii)
+                        last_clicked = iii
+                        clicks_limit++
+                        console.log(podlicz)
+
+                        if (licznik.length == 2) {
+                            function foo() {
+                                if (licznik[0].src == licznik[1].src && podlicz[0] != podlicz[1]) {
+                                    el[iii].src = 'img/' + tab2[iii]
+                                    console.log(iii);
+                                    clicks_limit = 0
+
+                                    el[podlicz[0]].onclick = undefined
+                                    el[podlicz[1]].onclick = undefined
+                                    end++
+                                    last_clicked = null
+
+                                    if (end == 8) {
+                                        var start = confirm("Wygrałeś. Czy chcesz rozpocząć jeszcze raz?")
+                                        if (start == true)
+                                            restart()
+                                    }
+                                }
+                                else {
+                                    el[podlicz[0]].src = "img/0.jpg"
+                                    el[podlicz[1]].src = "img/0.jpg"
+                                    clicks_limit = 0
+                                    last_clicked = null
+                                }
+                                licznik = []
+                                podlicz = []
+                            }
+
+                        }
+                        setTimeout(foo, 1000);
+                    }
+                }
+            }
+
+
+
+            //____________________________________________________________________________________
+
+            for (var i = 0; i < tab2.length; i++) {
+                el[i].src = "img/" + "0.jpg"
+                el[i].onclick = f(i)
+            }
+        }
+        restart()
+    </script>
+</body>
+
+</html>

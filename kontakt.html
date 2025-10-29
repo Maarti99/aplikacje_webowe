@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="styles.css">
+    <title>Kontakt</title>
+</head>
+
+<body>
+    <div id="main">
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="memory.html">Memory</a></li>
+                    <li class="active"><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div id="content">
+
+            <form class="form">
+                <div class="row">
+                    <label for="email">Wpisz swój e-mail</label>
+                    <input id="email" name="email" placeholder="Twój mail" autocomplete="on" type="text">
+                </div>
+
+                <div class="row">
+                    <label for="department">Wybierz dział</label>
+                    <select id="department" name="department">
+                        <option value="option1">Dział produkcji</option>
+                        <option value="option2">Dział konroli jakości</option>
+                        <option value="option3">Dział kontaktu z klientem hurtowym</option>
+                        <option value="option4">Dział kontaktu z klientem detalicznym</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <label for="question"> Pytanie: </label>
+                    <textarea id="question" name="question" placeholder="Napisz swoje pytanie"></textarea>
+                </div>
+
+                <div class="row">
+                    <input type="submit" value="Wyślij">
+                </div>
+            </form>
+
+        </div>
+
+        <footer>
+            <p>Marcin Wojnar</p>
+        </footer>
+
+    </div>
+</body>
+
+</html>
